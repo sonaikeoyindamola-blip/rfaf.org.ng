@@ -271,6 +271,8 @@ a{color:var(--link);text-underline-offset:.18em}
 .field input:user-invalid,.field textarea:user-invalid,.field select:user-invalid{border-color:var(--error)}
 @media (max-width: 560px){ .form-grid{grid-template-columns:1fr} }
 .form-note{color:var(--muted);font-size:.9rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ready:focus{outline:none}
 .ready{border:1.5px solid var(--live);background:var(--live-bg);border-radius:14px;padding:1.1rem;display:grid;gap:.8rem}
 .ready h3{font-size:1.1rem}
 .ready p{font-size:.95rem}
@@ -975,7 +977,7 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <p class="eyebrow">Get involved</p>
       <h1 tabindex="-1">Your time and skills can save lives.</h1>
-      <p>Volunteer with us, partner with us, or follow our work. The forms on this page prepare a WhatsApp message to the foundation for you to send.</p>
+      <p>Volunteer with us, partner with us, or follow our work. The forms on this page send your details straight to the foundation.</p>
     </div>
   </div>
 
@@ -1006,8 +1008,13 @@ html:has(.lightbox[open]){overflow:hidden}
             </select></div>
           <div class="field full"><label for="v-note">Why would you like to volunteer?</label><textarea id="v-note" name="Why I want to volunteer"></textarea></div>
         </div>
-        <div class="actions"><button class="btn btn-indigo" type="submit">Prepare my application</button></div>
-        <p class="form-note">Your application opens in WhatsApp, ready to send to the foundation.</p>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="actions"><button class="btn btn-indigo" type="submit">Send my application</button></div>
+        <p class="form-note">Your application goes straight to the foundation by email.</p>
+        <div class="ready" id="volunteer-form-sent" hidden tabindex="-1" aria-live="polite">
+          <h3>Application sent</h3>
+          <p>Thank you for offering to volunteer. Your application has reached the foundation, and we will be in touch.</p>
+        </div>
         <div class="ready" id="volunteer-form-ready" hidden aria-live="polite">
           <h3>Your application is ready</h3>
           <p>Open WhatsApp to send it. If WhatsApp does not open, copy the text and send it to <b class="mono">+44 7799 301877</b>.</p>
@@ -1106,8 +1113,8 @@ html:has(.lightbox[open]){overflow:hidden}
       <form class="form-card" id="contact-form" novalidate>
         <div class="form-grid">
           <div class="field"><label for="c-name">Full name</label><input id="c-name" name="Name" autocomplete="name" required></div>
-          <div class="field"><label for="c-phone">Phone <span class="hint">(optional)</span></label><input id="c-phone" name="Phone" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="c-email">Email <span class="hint">(optional)</span></label><input id="c-email" name="Email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="c-phone">Phone <span class="hint">(or email)</span></label><input id="c-phone" name="Phone" type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="c-email">Email <span class="hint">(or phone)</span></label><input id="c-email" name="Email" type="email" autocomplete="email"></div>
           <div class="field"><label for="c-topic">Topic</label>
             <select id="c-topic" name="Topic">
               <option>General enquiry</option>
@@ -1119,8 +1126,13 @@ html:has(.lightbox[open]){overflow:hidden}
             </select></div>
           <div class="field full"><label for="c-message">Message</label><textarea id="c-message" name="Message" required></textarea></div>
         </div>
-        <div class="actions"><button class="btn btn-indigo" type="submit">Prepare message</button></div>
-        <p class="form-note">Your message opens in WhatsApp, ready to send to the foundation.</p>
+        <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="actions"><button class="btn btn-indigo" type="submit">Send message</button></div>
+        <p class="form-note">Your message goes straight to the foundation by email. Give an email address or a phone number so we can reply.</p>
+        <div class="ready" id="contact-form-sent" hidden tabindex="-1" aria-live="polite">
+          <h3>Message sent</h3>
+          <p>Thank you. Your message has reached the foundation, and we will reply by email or phone.</p>
+        </div>
         <div class="ready" id="contact-form-ready" hidden aria-live="polite">
           <h3>Your message is ready</h3>
           <p>Open WhatsApp to send it. If WhatsApp does not open, copy the text and send it to <b class="mono">+44 7799 301877</b>.</p>
@@ -1212,30 +1224,84 @@ html:has(.lightbox[open]){overflow:hidden}
 
   function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
 
-  function setupForm(id, heading){
+  // Forms send by email through Web3Forms to president@rfaf.org.ng. If that fails, the
+  // visitor gets the same message ready to send on WhatsApp, so nothing is lost.
+  var W3F_KEY = "4db00bd7-3b4e-40d9-bc27-60917e686138";
+  var W3F_URL = "https://api.web3forms.com/submit";
+
+  function setupForm(id, heading, subjectFor){
     var form = document.getElementById(id);
     var panel = document.getElementById(id + "-ready");
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      var lines = [heading, ""];
-      var long = [];
+    var sent = document.getElementById(id + "-sent");
+    var btn = form.querySelector('button[type="submit"]');
+    var btnLabel = btn.textContent;
+    var panelH = panel.querySelector("h3"), panelP = panel.querySelector("p");
+    var phone = form.querySelector('input[type="tel"]'), email = form.querySelector('input[type="email"]');
+    var eitherContact = phone && email && !phone.required && !email.required;
+
+    function checkContact(){
+      if (!eitherContact) return;
+      email.setCustomValidity(!email.value.trim() && !phone.value.trim() ? "Please give an email address or a phone number so we can reply." : "");
+    }
+    if (eitherContact) { email.addEventListener("input", checkContact); phone.addEventListener("input", checkContact); }
+
+    function compose(){
+      var lines = [heading, ""], long = [], fields = {};
       new FormData(form).forEach(function(value, key){
+        if (key === "botcheck") return;
         value = String(value).trim();
         if (!value) return;
+        fields[key] = value;
         var el = form.elements[key];
         if (el && el.tagName === "TEXTAREA") long.push(key + ":\n" + value);
         else lines.push(key + ": " + value);
       });
-      var text = lines.concat(long.length ? [""].concat(long) : []).join("\n");
+      return { fields: fields, text: lines.concat(long.length ? [""].concat(long) : []).join("\n") };
+    }
+
+    function showWhatsApp(text){
+      panelH.textContent = "Send it on WhatsApp instead";
+      panelP.innerHTML = "We couldn’t send it by email just now. Open WhatsApp to send it, or copy the text and send it to <b class=\"mono\">+44 7799 301877</b>.";
       panel.querySelector(".ready-text").textContent = text;
       panel.querySelector(".ready-send").href = waLink(text);
+      sent.hidden = true;
       panel.hidden = false;
       panel.querySelector(".ready-send").focus();
+    }
+    function showSent(){
+      form.reset();
+      panel.hidden = true;
+      sent.hidden = false;
+      sent.focus();
+    }
+
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      checkContact();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var msg = compose();
+      if (form.elements.botcheck && form.elements.botcheck.checked) { showSent(); return; }
+      if (!window.fetch || !W3F_KEY || W3F_KEY.indexOf("__") === 0) { showWhatsApp(msg.text); return; }
+      var payload = { access_key: W3F_KEY, subject: subjectFor(msg.fields), from_name: "RFAF website" };
+      Object.keys(msg.fields).forEach(function(k){ payload[k] = msg.fields[k]; });
+      if (msg.fields.Email) payload.replyto = msg.fields.Email;
+      btn.disabled = true; btn.textContent = "Sending…";
+      fetch(W3F_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(payload) })
+        .then(function(r){
+          return r.json().catch(function(){ return {}; }).then(function(j){
+            if (!r.ok || j.success === false) throw new Error(j.message || ("HTTP " + r.status));
+          });
+        })
+        .then(showSent, function(){ showWhatsApp(msg.text); })
+        .then(function(){ btn.disabled = false; btn.textContent = btnLabel; });
     });
   }
-  setupForm("contact-form", "Message from the RFAF website");
-  setupForm("volunteer-form", "Volunteer application (RFAF website)");
+  setupForm("contact-form", "Message from the RFAF website", function(f){
+    return "Website enquiry" + (f.Topic ? " (" + f.Topic + ")" : "") + ": " + (f.Name || "visitor");
+  });
+  setupForm("volunteer-form", "Volunteer application (RFAF website)", function(f){
+    return "Volunteer application: " + (f.Name || "visitor") + (f.Area ? " (" + f.Area + ")" : "");
+  });
 
   function selectText(el){
     try { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
