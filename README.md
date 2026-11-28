@@ -1,7 +1,11 @@
 # rfaf.org.ng
 
 Static website for the Rebecca Faramade Abiola Foundation. One page (`index.html`) with hash routes:
-`#about`, `#programmes`, `#impact`, `#get-involved`, `#donate`, `#contact`. No build step, no backend.
+`#about`, `#programmes`, `#impact`, `#news`, `#get-involved`, `#donate`, `#contact`. No build step, no backend.
+
+`#launch` opens the News page at the official launch photo gallery; `#speeches` at the speeches, and `#speech-chairman`, `#speech-president`,
+`#speech-keynote`, `#speech-goodwill` open one speech directly (handy for sharing on WhatsApp). Gallery photos are `launch-NN.jpg` (full size, max 1280px)
+and `launch-NN-sm.jpg` (640px thumbnails), kept in the root folder so they can be uploaded through GitHub's web page without folders.
 
 ## Deploy (GitHub Pages)
 1. Push these files to the default branch of a repository.
@@ -25,6 +29,7 @@ Keep any MX/TXT records for email unchanged.
 
 ## Forms
 Contact and volunteer forms build a WhatsApp message to +44 7799 301877; nothing is stored.
+The site lists president@rfaf.org.ng (Contact page, Donate page, footer). It relies on Cloudflare Email Routing forwarding that address to a real inbox.
 To collect submissions by email, point the forms at a form service (e.g. Formspree) once a domain mailbox exists.
 
 ## Content still to confirm before launch
