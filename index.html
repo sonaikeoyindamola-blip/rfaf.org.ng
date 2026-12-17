@@ -54,19 +54,20 @@ img{max-width:100%}
   --font-body:"Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --radius:14px;
+  --logo-tile:transparent; --logo-pad:0;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --paper:#0e1126; --paper-2:#151a36; --card:#181e3d; --ink:#eceaf3; --muted:#a8abc4; --line:#2a3058;
     --indigo:#1a2462; --indigo-deep:#0a0e2c; --on-indigo:#f5f3ec; --on-indigo-muted:#c3c8e6; --on-indigo-line:#4b579b; --adire:#2f3c80;
-    --marigold:#f4bb4a; --marigold-ink:#1e1806; --link:#a9b6ff; --live:#79d39f; --live-bg:#163526; --shadow:#000000; --error:#ff8a80;
+    --marigold:#f4bb4a; --marigold-ink:#1e1806; --link:#a9b6ff; --live:#79d39f; --live-bg:#163526; --shadow:#000000; --error:#ff8a80; --logo-tile:#fbfaf7; --logo-pad:.2rem;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --paper:#0e1126; --paper-2:#151a36; --card:#181e3d; --ink:#eceaf3; --muted:#a8abc4; --line:#2a3058;
   --indigo:#1a2462; --indigo-deep:#0a0e2c; --on-indigo:#f5f3ec; --on-indigo-muted:#c3c8e6; --on-indigo-line:#4b579b; --adire:#2f3c80;
-  --marigold:#f4bb4a; --marigold-ink:#1e1806; --link:#a9b6ff; --live:#79d39f; --live-bg:#163526; --shadow:#000000; --error:#ff8a80;
+  --marigold:#f4bb4a; --marigold-ink:#1e1806; --link:#a9b6ff; --live:#79d39f; --live-bg:#163526; --shadow:#000000; --error:#ff8a80; --logo-tile:#fbfaf7; --logo-pad:.2rem;
   color-scheme:dark;
 }
 
@@ -102,13 +103,12 @@ a{color:var(--link);text-underline-offset:.18em}
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.3rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--ink);min-width:0}
-.brand svg{width:2.6rem;height:2.6rem;flex:none}
+.brand svg{width:2.9rem;height:2.9rem;flex:none;box-sizing:border-box;background:var(--logo-tile);padding:var(--logo-pad);border-radius:.6rem}
 .brand-text{display:grid;line-height:1.05;min-width:0}
 .brand-text b{font:700 1.02rem/1.1 var(--font-display);letter-spacing:-.01em}
 .brand-text span{font:600 .66rem/1.3 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-.lg-bg{fill:var(--indigo)}
-.lg-arc{fill:none;stroke:var(--on-indigo);stroke-width:3.4;stroke-linecap:round}
-.lg-dot{fill:var(--marigold)}
+/* Official RFAF mother-and-child mark. On dark backgrounds it sits on a light tile so the faces stay light. */
+.lg-mark{fill:#3f2946}
 .nav{display:flex;align-items:center;gap:.4rem}
 .nav ul{list-style:none;padding:0;display:flex;gap:.15rem}
 .nav a.link{display:block;padding:.5rem .8rem;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.98rem}
@@ -124,7 +124,7 @@ a{color:var(--link);text-underline-offset:.18em}
   .nav a.link{padding:.75rem .9rem;font-size:1.05rem}
   .nav .btn{align-self:flex-start}
 }
-@media (max-width: 420px){ .brand-text b{font-size:.92rem} .brand svg{width:2.25rem;height:2.25rem} }
+@media (max-width: 420px){ .brand-text b{font-size:.92rem} .brand svg{width:2.6rem;height:2.6rem} }
 
 /* Adire pattern layers */
 .ad-s{fill:none;stroke:var(--adire)}
@@ -330,7 +330,8 @@ a{color:var(--link);text-underline-offset:.18em}
 .footer-grid a{color:var(--on-indigo);text-decoration:none}
 .footer-grid a:hover{text-decoration:underline}
 .footer-brand{display:grid;gap:1rem;align-content:start}
-.footer-brand .brand{color:var(--on-indigo)}
+.footer-brand .brand{color:var(--on-indigo);--logo-tile:#fbfaf7;--logo-pad:.25rem}
+.footer-brand .brand svg{width:3.4rem;height:3.4rem}
 .footer-brand .brand-text span{color:var(--on-indigo-muted)}
 .footer-tag{font:600 1.15rem/1.3 var(--font-display);color:var(--on-indigo)}
 .footer-base{border-top:1px solid var(--on-indigo-line);padding-block:1.25rem 5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem;color:var(--on-indigo-muted);font-size:.88rem}
@@ -340,6 +341,14 @@ a{color:var(--link);text-underline-offset:.18em}
 /* WhatsApp float */
 .wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:.5rem;background:var(--wa-bg);color:var(--wa-ink);text-decoration:none;font-weight:700;font-size:.95rem;padding:.75rem 1.05rem;border-radius:999px;box-shadow:0 14px 30px -14px var(--shadow)}
 .wa-float svg{width:1.25rem;height:1.25rem}
+
+/* Portrait of Mama Rebecca Faramade Abiola (Home and About) */
+.portrait{display:grid;gap:1rem;margin:0;max-width:30rem}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius);background:var(--paper-2)}
+.portrait figcaption{display:grid;gap:.15rem;padding-left:1rem;border-left:3px solid var(--marigold)}
+.portrait-name{font:700 1.2rem/1.25 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.portrait-years{color:var(--muted);font-size:1rem;line-height:1.4}
+.story-side{display:grid;gap:2rem}
 
 /* Real photo inside a photo slot */
 .photo-slot.has-photo{background:var(--paper-2)}
@@ -373,6 +382,7 @@ a{color:var(--link);text-underline-offset:.18em}
 .pullquote figcaption{color:var(--muted);font-size:.95rem;padding-left:1.4rem}
 
 /* News: speeches */
+.speech-group{margin-top:clamp(2.5rem,5vw,4rem)}
 .speeches{display:grid;gap:.85rem;max-width:54rem}
 .speech{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
 .speech > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 1rem;padding:clamp(1.1rem,2.6vw,1.6rem);border-radius:var(--radius)}
@@ -444,10 +454,8 @@ html:has(.lightbox[open]){overflow:hidden}
         <circle cx="58" cy="38" r="2.6"/><circle cx="72" cy="38" r="2.6"/><circle cx="86" cy="38" r="2.6"/>
       </g>
     </pattern>
-    <symbol id="logo" viewBox="0 0 44 44">
-      <circle class="lg-bg" cx="22" cy="22" r="21"/>
-      <path class="lg-arc" d="M10.5 21a11.5 11.5 0 0 0 23 0"/>
-      <circle class="lg-dot" cx="22" cy="18.5" r="5.6"/>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <path class="lg-mark" fill-rule="evenodd" d="M48.18 98.50C45.73 98.40 42.17 97.91 40.21 97.40C37.62 96.73 35.78 96.12 33.56 95.18C23.51 90.91 15.15 81.29 12.23 70.63C11.70 68.66 11.32 66.87 11.10 65.16C10.80 62.91 10.72 61.77 10.73 59.79C10.73 58.82 10.77 57.82 10.80 57.58C10.83 57.33 10.88 56.74 10.92 56.25C10.95 55.77 11.02 55.21 11.07 55.00C11.12 54.79 11.16 54.53 11.16 54.42C11.16 54.30 11.21 53.92 11.28 53.58C11.35 53.24 11.46 52.67 11.52 52.33C11.69 51.45 11.98 50.23 12.23 49.37C13.59 44.67 14.83 41.83 17.66 36.90C17.85 36.58 18.18 35.97 18.41 35.56C18.63 35.15 19.04 34.39 19.33 33.86C21.21 30.43 24.02 25.08 26.16 20.85C28.78 15.69 28.99 15.29 29.73 14.08C33.71 7.51 40.07 3.11 47.34 1.86C50.15 1.38 53.57 1.37 56.09 1.83C56.36 1.88 56.74 1.95 56.92 1.97C57.23 2.02 57.47 2.08 58.50 2.34C65.10 4.03 70.92 8.39 73.88 13.84C74.46 14.91 75.24 16.95 75.24 17.40C75.24 17.47 75.28 17.64 75.33 17.78C75.38 17.91 75.44 18.22 75.47 18.46C75.50 18.69 75.57 19.15 75.62 19.48C75.80 20.66 75.86 22.57 75.76 23.87C75.59 25.92 75.19 27.15 73.82 29.84C72.84 31.77 72.64 32.55 72.65 34.52C72.65 35.51 72.68 35.94 72.75 36.28C72.81 36.52 72.85 36.80 72.85 36.89C72.85 37.06 73.00 37.79 73.21 38.60C73.27 38.85 73.38 39.29 73.45 39.59C73.79 41.01 73.86 41.13 74.37 41.20C76.10 41.44 78.68 42.51 80.33 43.65C84.71 46.70 87.47 50.71 88.60 55.67C88.67 55.98 88.77 56.40 88.82 56.61C88.86 56.81 88.93 57.23 88.96 57.53C89.00 57.84 89.05 58.21 89.08 58.35C89.34 59.60 89.33 63.57 89.06 65.27C89.01 65.59 88.94 66.02 88.91 66.23C88.77 67.12 88.50 68.48 88.21 69.72C86.43 77.25 81.13 85.45 74.97 90.19C70.78 93.41 66.86 95.46 62.17 96.89C60.54 97.38 58.40 97.88 57.43 97.99C57.30 98.01 56.93 98.06 56.62 98.11C54.24 98.50 51.28 98.63 48.18 98.50ZM65.30 81.68C71.12 81.22 75.22 79.17 76.37 76.17C76.77 75.13 76.81 74.87 76.85 72.58C76.90 69.64 77.00 69.42 78.85 68.03C80.82 66.55 81.65 65.72 82.60 64.24C83.39 63.01 84.38 60.78 84.64 59.66C84.68 59.47 84.74 59.23 84.78 59.12C84.81 59.01 84.87 58.68 84.90 58.40C84.94 58.11 84.99 57.73 85.03 57.57C85.10 57.17 85.10 55.77 85.02 55.36C84.99 55.19 84.93 54.85 84.90 54.62C84.52 51.95 82.41 49.07 79.63 47.43C75.71 45.12 70.32 45.64 67.22 48.62C65.81 49.99 64.90 51.68 64.26 54.16C63.64 56.54 63.38 56.93 61.97 57.61C61.10 58.03 60.73 58.35 60.50 58.85C60.33 59.21 60.34 59.24 60.80 59.85C61.35 60.59 61.35 60.56 60.98 61.19C60.44 62.14 60.32 62.90 60.55 63.96C61.14 66.67 63.49 68.66 66.36 68.89C67.65 68.99 67.41 69.87 65.84 70.79C64.63 71.50 63.16 72.54 60.83 74.32C60.12 74.87 59.43 75.35 58.59 75.89C56.67 77.13 54.67 77.60 55.54 76.61C56.36 75.66 57.09 74.14 57.55 72.40C57.78 71.56 57.80 69.64 57.58 68.88C56.85 66.28 55.81 64.96 51.94 61.72C48.44 58.80 46.42 56.51 45.82 54.77C44.69 51.57 46.05 46.11 48.22 45.06C48.81 44.77 48.89 44.81 50.51 46.18C54.39 49.46 56.84 50.88 58.64 50.91C59.49 50.92 59.81 50.67 60.80 49.19C61.72 47.83 62.43 47.21 63.52 46.83C64.19 46.61 64.44 46.24 64.44 45.52C64.44 45.10 64.52 45.05 65.16 45.05C66.25 45.05 66.60 44.61 66.70 43.09C66.80 41.61 67.40 41.11 69.09 41.11C69.88 41.11 70.82 40.84 71.07 40.54C71.18 40.40 71.17 39.77 71.05 39.22C70.40 36.34 70.23 34.59 70.43 32.85C70.55 31.81 70.79 31.17 71.82 29.12C72.79 27.19 73.08 26.44 73.37 25.03C73.59 23.96 73.60 21.11 73.40 20.17C73.33 19.86 73.27 19.52 73.27 19.42C73.27 19.14 73.05 18.72 72.93 18.75C72.87 18.76 72.71 18.98 72.55 19.27C70.23 23.65 65.81 26.53 57.31 29.21C56.82 29.36 56.35 29.51 56.26 29.54C56.18 29.57 55.50 29.77 54.74 29.98C53.99 30.19 53.18 30.42 52.95 30.49C52.72 30.55 52.33 30.66 52.09 30.73C49.22 31.51 47.48 32.15 45.61 33.09C39.02 36.41 34.73 42.17 32.59 50.57C32.35 51.48 32.28 51.82 32.22 52.24C32.19 52.47 32.14 52.74 32.10 52.85C32.07 52.96 32.03 53.24 32.01 53.48C31.99 53.71 31.93 54.14 31.88 54.42C31.76 55.09 31.74 58.41 31.85 59.07C31.89 59.32 31.95 59.74 31.98 60.02C32.09 61.03 32.54 62.84 33.04 64.23C35.77 71.84 42.59 77.83 51.34 80.31C51.61 80.38 51.99 80.49 52.20 80.56C52.41 80.62 52.64 80.67 52.72 80.67C52.79 80.67 52.97 80.71 53.11 80.76C53.25 80.81 53.53 80.88 53.73 80.90C53.93 80.93 54.32 80.99 54.59 81.05C55.83 81.28 56.49 81.39 56.68 81.38C56.80 81.38 57.28 81.44 57.76 81.50C59.78 81.78 63.12 81.86 65.30 81.68Z"/>
     </symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 19.5l1.2-3.6A8 8 0 1 1 8.4 19z"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></g></symbol>
@@ -537,8 +545,9 @@ html:has(.lightbox[open]){overflow:hidden}
 
   <div class="section">
     <div class="wrap split">
-      <figure class="photo-slot tall has-photo">
-        <img src="launch-02.jpg" srcset="launch-02-sm.jpg 427w, launch-02.jpg 853w" sizes="(max-width: 860px) 92vw, 34rem" width="853" height="1280" alt="A guest speaks beside the portrait on the foundation's banner at the official launch." loading="lazy" decoding="async">
+      <figure class="portrait">
+        <img src="rebecca-abiola.jpg" srcset="rebecca-abiola-sm.jpg 552w, rebecca-abiola.jpg 1104w" sizes="(max-width: 860px) min(92vw, 30rem), 30rem" width="1104" height="1472" alt="Mama Rebecca Faramade Abiola, wearing a brown and white striped outfit, a matching head-tie and red beads." loading="lazy" decoding="async">
+        <figcaption><span class="portrait-name">Mama Rebecca Faramade Abiola</span><span class="portrait-years">1933–2016</span></figcaption>
       </figure>
       <div class="prose">
         <p class="eyebrow">Why we exist</p>
@@ -597,20 +606,26 @@ html:has(.lightbox[open]){overflow:hidden}
 
   <div class="section">
     <div class="wrap split">
-      <div class="prose">
-        <p class="eyebrow">Our story</p>
-        <h2 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Named for the woman who inspired it.</h2>
-        <p>The foundation preserves the legacy of Rebecca Faramade Abiola, the mother of its founders. Her first concern was always the health of mothers and children, and she spent her life protecting and caring for them.</p>
-        <p>We established the foundation on 20 August 2025. On the same day we presented a fridge-freezer for vaccine storage to the Primary Health Care Centre in Ago-Are, Atisbo Local Government Area, Oyo State. That is where our work begins.</p>
+      <figure class="portrait">
+        <img src="rebecca-abiola.jpg" srcset="rebecca-abiola-sm.jpg 552w, rebecca-abiola.jpg 1104w" sizes="(max-width: 860px) min(92vw, 30rem), 30rem" width="1104" height="1472" alt="Mama Rebecca Faramade Abiola, wearing a brown and white striped outfit, a matching head-tie and red beads." loading="lazy" decoding="async">
+        <figcaption><span class="portrait-name">Mama Rebecca Faramade Abiola</span><span class="portrait-years">1933–2016</span></figcaption>
+      </figure>
+      <div class="story-side">
+        <div class="prose">
+          <p class="eyebrow">Our story</p>
+          <h2 style="font-size:clamp(1.8rem,3.4vw,2.5rem)">Named for the woman who inspired it.</h2>
+          <p>The foundation preserves the legacy of Rebecca Faramade Abiola, the mother of its founders. Her first concern was always the health of mothers and children, and she spent her life protecting and caring for them.</p>
+          <p>We established the foundation on 20 August 2025. On the same day we presented a fridge-freezer for vaccine storage to the Primary Health Care Centre in Ago-Are, Atisbo Local Government Area, Oyo State. That is where our work begins.</p>
+        </div>
+        <dl class="keyfacts" aria-label="Key facts">
+          <div><dt>Full name</dt><dd>Rebecca Faramade Abiola Foundation (RFAF)</dd></div>
+          <div><dt>Established</dt><dd>20 August 2025</dd></div>
+          <div><dt>Status</dt><dd>Registered non-profit · Reg. No. <span class="mono">8998704</span></dd></div>
+          <div><dt>Focus</dt><dd>Maternal and child health</dd></div>
+          <div><dt>Where we work</dt><dd>Ago-Are, Atisbo LGA, Oyo State</dd></div>
+          <div><dt>Who we serve</dt><dd>Mothers and children in underserved communities</dd></div>
+        </dl>
       </div>
-      <dl class="keyfacts" aria-label="Key facts">
-        <div><dt>Full name</dt><dd>Rebecca Faramade Abiola Foundation (RFAF)</dd></div>
-        <div><dt>Established</dt><dd>20 August 2025</dd></div>
-        <div><dt>Status</dt><dd>Registered non-profit · Reg. No. <span class="mono">8998704</span></dd></div>
-        <div><dt>Focus</dt><dd>Maternal and child health</dd></div>
-        <div><dt>Where we work</dt><dd>Ago-Are, Atisbo LGA, Oyo State</dd></div>
-        <div><dt>Who we serve</dt><dd>Mothers and children in underserved communities</dd></div>
-      </dl>
     </div>
   </div>
 
@@ -738,7 +753,7 @@ html:has(.lightbox[open]){overflow:hidden}
     <div class="wrap">
       <div class="section-head"><p class="eyebrow">Milestones</p><h2>Our journey so far</h2></div>
       <ol class="timeline">
-        <li><time datetime="2025-08-20">20 Aug 2025</time><div><h3>Foundation established, first project delivered</h3><p>RFAF was founded, and a fridge-freezer for vaccine storage was presented to Ago-Are Primary Health Care Centre.</p></div></li>
+        <li><time datetime="2025-08-20">20 Aug 2025</time><div><h3>Foundation established, first project delivered</h3><p>RFAF was founded, and a fridge-freezer for vaccine storage was presented to Ago-Are Primary Health Care Centre.</p><a class="card-link" href="#speech-first-donation">Read the President’s address from the day →</a></div></li>
         <li><time datetime="2026-08-20">20 Aug 2026</time><div><h3>Official launch in Ibadan</h3><p>The foundation was officially launched at the International Conference Centre, University of Ibadan.</p><a class="card-link" href="#news">Photos and speeches from the launch →</a></div></li>
         <li><time>Next</time><div><h3>New programmes</h3><p>Further projects will follow. We will announce them here, with the communities they serve.</p></div></li>
       </ol>
@@ -932,6 +947,26 @@ html:has(.lightbox[open]){overflow:hidden}
             <p>I congratulate the initiators of the foundation, the board, and all that will partner with them. I pray to God to open the floodgates of heaven for you so that you might be able to conveniently draw out from God’s abundance in Jesus' name.</p>
           </div>
         </details>
+        <details class="speech" id="speech-aare">
+          <summary>
+            <span class="eyebrow">3 min read</span>
+            <span class="speech-title">Royal goodwill message from the Aare of Ago-Are</span>
+            <span class="speech-by">His Royal Majesty Oba Abodunrin Oyetunji Kofoworola Olakanla II, PhD, FCAI, the Aare of Ago-Are Kingdom</span>
+            <span class="speech-toggle" aria-hidden="true"><span class="t-read">Read</span><span class="t-close">Close</span><svg><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="speech-body">
+            <p class="salute">Distinguished guests, members of the Abiola family, esteemed sons and daughters of Ago-Are Kingdom, friends and well-wishers,</p>
+            <p>It is with great delight that I extend my heartfelt goodwill and royal blessings on the occasion of the official launch of the Rebecca Faramade Abiola Foundation, a noble initiative established to preserve the cherished legacy of Late Mama Rebecca Faramade Abiola, the beloved wife and life partner of Pa Samuel Adeleke Abiola MON.</p>
+            <p>For me, this occasion is not merely a royal engagement; it is also deeply personal. The Abiola family is one with which I share a long-standing relationship of friendship, mutual respect, and shared community heritage. Mama Rebecca Faramade Abiola was not only a respected matriarch but also my late mother’s closest friend. From my childhood days, I fondly called her “Iya oba”. Looking back today, that affectionate appellation appears divinely inspired, as Almighty God has graciously elevated me to the throne of my forebears as the Aare of Ago-Are Kingdom.</p>
+            <p>Mama Rebecca Faramade Abiola lived a life that embodied diligence, integrity, humility, compassion, and selfless service. Though the Abiola family’s roots were in Saki, they made Ago-Are their home, raised their children within our community, invested in our people, and became an integral part of the story and progress of Ago-Are Kingdom. Their home was a place of warmth, wisdom, hospitality, and inspiration, while their contributions to the social and economic development of our community remain worthy of remembrance and celebration.</p>
+            <p>It is therefore gratifying to witness their children and descendants choosing to immortalise Mama Rebecca’s memory through a foundation dedicated to improving maternal and child healthcare services, promoting social wellness, and advancing other humanitarian causes. There can be no greater tribute to a beloved parent than to sustain the values for which she lived and to ensure that her positive impact continues to be felt long after her earthly departure.</p>
+            <p>As the custodian of our culture and traditions, I commend the vision behind the Rebecca Faramade Abiola Foundation. As a family friend, I am equally proud of this laudable initiative. I have no doubt that the Foundation will become a beacon of hope for many, touching lives through health education, free healthcare services, community outreach programmes, and other life-changing interventions that will benefit countless families across our society.</p>
+            <p>May this Foundation continually reflect the virtues of Mama Rebecca Faramade Abiola and serve as a lasting testimony to a life well lived. May it strengthen family bonds, inspire future generations to embrace service above self, and contribute meaningfully to the advancement of our communities and our nation.</p>
+            <p>On behalf of the Aare-in-Council, Traditional Chiefs and the entire people of Ago-Are Kingdom, I congratulate the Abiola family on this remarkable milestone. I pray that Almighty God will bless this endeavour with success, sustainability, growth, and far-reaching impact.</p>
+            <p>May the memories of Mama Rebecca Faramade Abiola and her beloved husband, Pa Samuel Adeleke Abiola MON, remain eternally blessed, and may the Rebecca Faramade Abiola Foundation flourish for generations to come.</p>
+            <p class="close">Thank you, and may God bless the Abiola family, bless Ago-Are Kingdom and its environs, and bless the Federal Republic of Nigeria.</p>
+          </div>
+        </details>
         <details class="speech" id="speech-goodwill">
           <summary>
             <span class="eyebrow">3 min read</span>
@@ -954,6 +989,38 @@ html:has(.lightbox[open]){overflow:hidden}
             <p>I commend the Rebecca Faramade Abiola Foundation for this bold step and wish the Foundation a successful and impactful journey.</p>
             <p>May this partnership bring healthcare closer to the people and contribute meaningfully to a healthier Oyo State.</p>
             <p class="close">Thank you, and God bless you all.</p>
+          </div>
+        </details>
+      </div>
+      <div class="section-head speech-group" id="first-donation">
+        <p class="eyebrow">Ago-Are · 20 August 2025</p>
+        <h2>From our first donation</h2>
+        <p>A year before the launch, the President spoke in Ago-Are as the foundation presented its first gift: a fridge-freezer for vaccine storage.</p>
+      </div>
+      <div class="speeches">
+        <details class="speech" id="speech-first-donation">
+          <summary>
+            <span class="eyebrow">4 min read</span>
+            <span class="speech-title">A mother’s legacy, a community’s healthy future</span>
+            <span class="speech-by">Professor Oduola Abiola, President, Rebecca Faramade Abiola Foundation</span>
+            <span class="speech-toggle" aria-hidden="true"><span class="t-read">Read</span><span class="t-close">Close</span><svg><use href="#i-chev"/></svg></span>
+          </summary>
+          <div class="speech-body">
+            <p class="salute">Good morning Kabiyesi, Oba Dr Abodunrin Kofoworola, Ilufemiloye I, The Aare of Ago-Are, distinguished guests, beloved members of the Ago-Are community, Healthcare professionals, friends, and family.</p>
+            <p>Our mother Rebecca Faramade Ajoke Iko, omo Okun Olà would have been 92 years old today!</p>
+            <p>If you want to know the kind of woman my mother was, just ask the mothers of this community — many will tell you she was there for them in their moment of greatest need. Today, we stand here because her love has outlived her, and it is still working for the good of others.</p>
+            <p>Today is a very special day for my family and me. We are gathered here not only to make a donation, but to honour the life and legacy of an extraordinary woman and an excellent mother of ours, Rebecca Faramade Ajoke Iko Abiola.</p>
+            <p>My siblings and I, who were blessed to survive her, grew up here, in this very loving and lovely community which is where she spent most of her adult life. She was more than just a parent to us; she was a mother to many, a friend to all, and a woman whose compassion and selflessness touched every home she entered and moulded every individual she interacted with.</p>
+            <p>Our mother cared deeply for the health and wellbeing of mothers and children everywhere and anywhere. She understood — long before many in her generation did — that the health of a community begins with the health of its mothers and its children. She also knew that small, practical interventions can save countless lives.</p>
+            <p>I remember the very many visits of neighbours far and near to our home in distress — their children running temperature and/or not thriving as they should be. Iya Adeda, as she was fondly called, without hesitation, would calm the terrified mothers, and help them to procure “eegun’ugo” from Shaki or until they could get medical help as may be appropriately needed. Several lives were saved — not because my mother had all the resources, but because she had an unshakable belief that <em>every life matters</em>. That spirit of care and quick action is what we carry forward in this Foundation.</p>
+            <p>It was in her honour that we founded the Rebecca Faramade Abiola Foundation — with a simple but powerful mission: to support Maternal and Child Health, especially in communities where resources are scarce but the need is great.</p>
+            <p>Today, we are here to make our very first presentation: a fridge-freezer for vaccine storage to the Ago-Are Maternity Centre. We know that vaccines save lives — they protect children from preventable diseases, they keep mothers healthy, and they give our future generations the chance to grow up strong. But vaccines need proper storage, and without the right equipment, their power to protect is lost.</p>
+            <p>This fridge-freezer will help ensure that lifesaving vaccines remain effective, that fewer children fall ill from preventable diseases, and that more mothers see their children grow into healthy adults. We therefore call on the staff of this Maternity Centre to please use the fridge-freezer for the desired purpose and not for storage of ‘pure water’ and/or soft drinks as is, unfortunately, the practice in some other places.</p>
+            <p>This is only the beginning. We see this donation not as an end in itself, but as the first step in a journey — a journey to continue our mother’s work, to honour her values, and to make sure her spirit of care lives on in the lives we touch.</p>
+            <p>On behalf of my siblings and the entire Rebecca Faramade Abiola Foundation, I want to thank the Maternity Centre staff for the invaluable work they do every day, often under difficult circumstances. We see you, we appreciate you, and we stand with you.</p>
+            <p>To the mothers and children of this community — you were at the heart of our mother’s life, and you will always be at the heart of her Foundation’s mission.</p>
+            <p>May this small gift help in a big way. And may our mother’s memory be a blessing and an inspiration for us all.</p>
+            <p class="close">Thank you.</p>
           </div>
         </details>
       </div>
@@ -1188,7 +1255,8 @@ html:has(.lightbox[open]){overflow:hidden}
   var WA = "447799301877";
   var VIEWS = ["home","about","programmes","impact","news","get-involved","donate","contact"];
   var ALIAS = { leadership:"about", volunteer:"get-involved", partner:"get-involved", project:"impact", launch:"news", speeches:"news",
-                "speech-chairman":"news", "speech-president":"news", "speech-keynote":"news", "speech-goodwill":"news" };
+                "speech-chairman":"news", "speech-president":"news", "speech-keynote":"news", "speech-goodwill":"news",
+                "speech-aare":"news", "first-donation":"news", "speech-first-donation":"news" };
   var nav = document.getElementById("site-nav");
   var menuBtn = document.getElementById("menu-btn");
   var firstLoad = true;
